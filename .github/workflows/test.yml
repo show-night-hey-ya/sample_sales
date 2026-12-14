@@ -1,0 +1,22 @@
+name: 単体テスト
+
+on:
+  # マージ前: main 向けの PR でテストする（失敗するとマージできない）
+  pull_request:
+    branches: [main]
+  # マージ直後: main に反映された状態でもう一度テストする
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test: # この名前を main のルールで必須チェックに指定している
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m unittest -v
